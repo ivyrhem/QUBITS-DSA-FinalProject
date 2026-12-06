@@ -3,16 +3,17 @@ package planner;
 import java.util.ArrayList;
 
 public class Vertex {
+
     private String name;
     private ArrayList<Edge> edges;
 
     public Vertex(String name) {
         this.name = name;
-        edges = new ArrayList<>();
+        this.edges = new ArrayList<>();
     }
 
-    public void addEdge(Vertex destination, double distance, double time, double fare) {
-        edges.add(new Edge(destination, distance, time, fare));
+    public void addEdge(Vertex destination, String roadName, double distance, double time, double fare, boolean isBoatRoute) {
+        edges.add(new Edge(destination, roadName, distance, time, fare, isBoatRoute));
     }
 
     public String getName() {
@@ -28,4 +29,3 @@ public class Vertex {
         return name;
     }
 }
-
